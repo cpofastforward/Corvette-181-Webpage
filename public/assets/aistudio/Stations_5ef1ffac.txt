@@ -1,0 +1,12 @@
+Use this master layout relative to the Convoy Guide (typically the center-front ship, Column 5, Ship 1 or Column 6, Ship 1)
+Station 	Relative Bearing 	Role & Tactical Sector	Priority (4–10 Escorts)
+A (Van Center)	340°–020°		Ahead Screen / Picket: Sweeps ahead of the convoy; first to investigate HF/DF 					bearings or ahead radar contacts.
+B (Port Bow)	290°–340°		Port Forward Quarter: Blocks daytime/twilight periscope approach angles on the 					port bow.
+C (Stbd Bow)	020°–070°		Starboard Forward Quarter: Blocks starboard bow firing lanes; pairs with A and 					B for forward ASDIC wall.
+D (Astern)	160°–200°		Rear Guard / Straggler Sweep: Covers the blind spot behind the columns, herds 					stragglers, and guards rescue ships.	
+E (Port Beam)	245°–290°		Port Flank Patrol: Guards against long-range torpedo salvos into the broad side 					of the merchant columns.
+F (Stbd Beam)	070°–115°		Starboard Flank Patrol: Mirrors E on the starboard side; frequently detached 					for daytime visual sweeps.
+G (Port Quarter) 200°–245°		Port Aft Quarter: Closes the primary night surface-attack corridor used by U-					boats slipping in from astern.
+H (Stbd Quarter) 115°–160°		Starboard Aft Quarter: Mirrors G; critical during wolf-pack night surface 					attacks.
+I (Outer Van)	330°–030° (Extended)	Deep Picket / Hunter-Killer Lead: Pushed 5–8 nm ahead (1943+) to force U-boats 					down before shadowing begins.	
+J (Rescue Guard) Interior / 180° Close	Inner Screen / Rescue Escort: Sits 1,000–2,000 yds astern of the center columns 					to protect the Rescue Ship and Convoy Commodore.

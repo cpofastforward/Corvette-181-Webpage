@@ -1,0 +1,6 @@
+{
+  "name": "Corvette-181",
+  "description": "Zero-dependency single-file WWII North Atlantic convoy escort tactical wargame featuring an open-ocean hex mapboard, historical and randomly generated convoys up to HX 300 scale, convoy-weighted Battle Movement Display U-boat AI, ASDIC/SONAR Possible and Certain detection scales, crash-dive mechanics, and an Allied escort ship database calibrated from the Fletcher-class destroyer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
