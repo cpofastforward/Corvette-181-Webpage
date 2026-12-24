@@ -1783,6 +1783,11 @@
       border-color: rgba(56, 189, 248, 0.44);
       color: #7dd3fc;
     }
+    .scen-type-badge.intro {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(52, 211, 153, 0.48);
+      color: #6ee7b7;
+    }
     .scen-meta-badge {
       display: inline-flex;
       align-items: center;
@@ -3172,6 +3177,15 @@
       </div>
       <div id="genForceSummary" class="gen-summary-bar tabular"></div>
     </div>
+
+    <div class="scen-section-bar">
+      <div>
+        <div style="font-family:var(--font-display);font-size:15px;font-weight:700;color:var(--text-primary);">Introductory Scenarios</div>
+        <div class="subtle-note">Two fair-weather 1941 single-night scenarios sized for newer commanders, with Kriegsmarine U-boat forces balanced to 80% of the Allied escort point value.</div>
+      </div>
+    </div>
+
+    <div class="cards-grid" id="introScenarioCards" style="margin-bottom:26px;"></div>
 
     <div class="scen-section-bar">
       <div>
@@ -7769,6 +7783,63 @@
     COMBAT:    'Phase 4 · Illumination, Gunnery, ASW & Torpedoes',
     END_TURN:  'Phase 5 · Damage Control & End Turn'
   };
+
+  const INTRO_SCENARIOS = [
+    {
+      id: 'intro_small_immediate_1941',
+      entryType: 'INTRO',
+      sortDate: '1941-07-10',
+      title: 'Intro I · Small Fast Convoy (Immediate Contact)',
+      date: 'July 1941 · North Atlantic',
+      era: '1941',
+      maxTurns: 14,
+      lighting: 'BRIGHT',
+      seaState: 'CALM',
+      dynamicWeather: false,
+      initialWeather: 'CLEAR',
+      uboatArrivalMode: 'IMMEDIATE',
+      hiddenWolfpack: false,
+      gnatEnabled: false,
+      foxerAvailable: false,
+      escortGroupLabel: 'Intro Escort Screen',
+      wolfpackLabel: 'U-Boat Patrol Line (All On Board Turn 1 · 80% Pts)',
+      convoy: { name: 'HX 138', ships: 28, cols: 7, colSpacingYds: 1000, shipSpacingYds: 700, hdg: 90, speedHex: 2 },
+      // 4 Escorts (Regular): Bulldog 22 + Skeena 18 + Sackville 10 + Bluebell 10 = 60 pts
+      escorts: ['rn_bulldog', 'rcn_skeena', 'rcn_sackville', 'rn_bluebell'],
+      escortCrews: ['REGULAR', 'REGULAR', 'REGULAR', 'REGULAR'],
+      // 3 U-Boats: U-552 (Veteran 18) + U-96 (Regular 15) + U-432 (Regular 15) = 48 pts (exact 80% of 60 pts)
+      uboats: ['km_u552', 'km_u96', 'km_u432'],
+      uboatCrews: ['VETERAN', 'REGULAR', 'REGULAR'],
+      brief: 'An ideal first full night battle under calm summer seas and bright moonlight. Guard a small 28-ship convoy with 4 escorts (60 pts) against 3 Kriegsmarine U-boats (48 pts — 80% force ratio) deployed all at once on the gameboard from Turn 1.'
+    },
+    {
+      id: 'intro_standard_phased_1941',
+      entryType: 'INTRO',
+      sortDate: '1941-08-18',
+      title: 'Intro II · Standard Convoy (Phased Wolfpack)',
+      date: 'August 1941 · North Atlantic',
+      era: '1941',
+      maxTurns: 14,
+      lighting: 'BRIGHT',
+      seaState: 'CALM',
+      dynamicWeather: false,
+      initialWeather: 'CLEAR',
+      uboatArrivalMode: 'PHASED',
+      hiddenWolfpack: false,
+      gnatEnabled: false,
+      foxerAvailable: false,
+      escortGroupLabel: 'Mid-Ocean Escort Group',
+      wolfpackLabel: 'Phased Wolfpack (Contact-Keeper + Waves T2–6 · 80% Pts)',
+      convoy: { name: 'HX 144', ships: 50, cols: 10, colSpacingYds: 1000, shipSpacingYds: 750, hdg: 90, speedHex: 2 },
+      // 6 Escorts (Regular): Bulldog 22 + Skeena 18 + Walker 17 + Vanessa 17 + Stork 16 + Sackville 10 = 100 pts
+      escorts: ['rn_bulldog', 'rcn_skeena', 'rn_walker', 'rn_vanessa', 'rn_stork', 'rcn_sackville'],
+      escortCrews: ['REGULAR', 'REGULAR', 'REGULAR', 'REGULAR', 'REGULAR', 'REGULAR'],
+      // 5 U-Boats (Regular): U-124 (20) + U-96 (15) + U-552 (15) + U-432 (15) + U-201 (15) = 80 pts (exact 80% of 100 pts)
+      uboats: ['km_u124', 'km_u96', 'km_u552', 'km_u432', 'km_u201'],
+      uboatCrews: ['REGULAR', 'REGULAR', 'REGULAR', 'REGULAR', 'REGULAR'],
+      brief: 'Step up to an average-sized 50-ship transatlantic convoy in clear, calm 1941 weather. Coordinate 6 escorts (100 pts) using HF/DF and WATU sweeps against a 5-boat wolfpack (80 pts — 80% force ratio) converging in staggered Phased Arrival waves.'
+    }
+  ];
 
   const TUTORIAL_SCENARIO = {
     id: 'tut_basics',
@@ -16904,6 +16975,55 @@
         .map(k => `${counts[k]} ${getCrewSpec(k).label}`)
         .join(' / ');
     };
+
+    const introGrid = document.getElementById('introScenarioCards');
+    if (introGrid) {
+      introGrid.innerHTML = INTRO_SCENARIOS.map(s => {
+        const escPts = s.escorts.reduce((sum, id, i) => {
+          const def = SHIPS_DB[id];
+          if (!def) return sum;
+          const crew = (s.escortCrews && s.escortCrews[i]) || def.defaultCrew || 'REGULAR';
+          return sum + computeCrewAdjustedPoints(def.basePoints ?? def.points, crew);
+        }, 0);
+        const ubPts = s.uboats.reduce((sum, id, i) => {
+          const def = SHIPS_DB[id];
+          if (!def) return sum;
+          const crew = (s.uboatCrews && s.uboatCrews[i]) || def.defaultCrew || 'REGULAR';
+          return sum + computeCrewAdjustedPoints(def.basePoints ?? def.points, crew);
+        }, 0);
+        const ratioPct = escPts > 0 ? Math.round((ubPts / escPts) * 100) : 0;
+        const escCrewSum = summarizeCrews(s.escortCrews);
+        const ubCrewSum = summarizeCrews(s.uboatCrews);
+        const escortNames = s.escorts.map(id => SHIPS_DB[id]?.name || id).join(', ');
+        const arrivalBadge = s.uboatArrivalMode === 'PHASED'
+          ? '<span class="scen-meta-badge foxer">Phased Arrivals (T1–6)</span>'
+          : '<span class="scen-meta-badge airgap">All U-Boats On Board T1</span>';
+        return `
+        <div class="card">
+          <div>
+            <div class="scen-badge-row">
+              <span class="scen-type-badge intro">Introductory Scenario · 1 Night</span>
+              ${arrivalBadge}
+              <span class="scen-meta-badge" style="background:rgba(16,185,129,0.12);border-color:rgba(52,211,153,0.36);color:#a7f3d0;">Good Weather · 1941</span>
+            </div>
+            <div class="card-kicker tabular">${escHtml(s.date)} · ${s.convoy.ships} Merchants (${s.convoy.cols} Cols) · ${s.maxTurns} Turns</div>
+            <h3 class="card-title">${escHtml(s.title)}</h3>
+            <p class="subtle-note" style="margin:8px 0;">${escHtml(s.brief)}</p>
+            <div class="subtle-note tabular">${escHtml(s.escortGroupLabel)} (${s.escorts.length} · <strong style="color:#fde68a;">${escPts} pts</strong>${escCrewSum ? ` · ${escHtml(escCrewSum)}` : ''}): ${escHtml(escortNames)}</div>
+            <div class="subtle-note tabular" style="margin-top:4px;">${escHtml(s.wolfpackLabel)}: ${s.uboats.length} German U-Boats (<strong style="color:#fda4af;">${ubPts} pts · ${ratioPct}%</strong>${ubCrewSum ? ` · ${escHtml(ubCrewSum)}` : ''}) · ${escHtml(s.lighting)} Night · ${escHtml(s.seaState)} Sea · Clear</div>
+          </div>
+          <div style="display:flex;justify-content:flex-end;">
+            <button type="button" class="btn-primary" data-launch-intro="${escHtml(s.id)}">Launch Intro Scenario</button>
+          </div>
+        </div>`;
+      }).join('');
+      introGrid.querySelectorAll('[data-launch-intro]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const sc = INTRO_SCENARIOS.find(x => x.id === btn.dataset.launchIntro);
+          if (sc) startScenario(sc);
+        });
+      });
+    }
 
     grid.innerHTML = filtered.map(entry => {
       const isCampaign = entry.entryType === 'CAMPAIGN';
