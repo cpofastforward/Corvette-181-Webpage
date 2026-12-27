@@ -3,11 +3,101 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Corvette-181</title>
-  <meta name="description" content="Zero-dependency single-file WWII North Atlantic convoy escort tactical wargame built on the open-ocean Corvette-181 hex mapboard, featuring Battle Movement Display U-boat AI weighted toward the convoy, ASDIC/SONAR Possible & Certain detection scales, Radar/Visual detection, crash-dive mechanics, dynamic weather, and an Allied escort ship database scaled from the Fletcher-class destroyer." />
-  <meta property="og:title" content="Corvette-181" />
-  <meta property="og:description" content="Command Allied North Atlantic convoy escorts against Kriegsmarine U-boat wolfpacks using Corvette-181 open-ocean hex mechanics, BMD movement, dynamic weather, and ASDIC/SONAR detection scales." />
+  <title>Corvette-181 – WWII North Atlantic Convoy Escort Wargame</title>
+  <meta name="description" content="Command Allied North Atlantic convoy escorts against U-boat wolfpacks in Corvette-181, a WWII tactical hex wargame with ASDIC, radar, and dynamic weather." />
+  <meta name="theme-color" content="#060d16" />
+  <link rel="image_src" href="/images/cover-corvette.jpg" />
+
+  <!-- Open Graph / Social Media Card -->
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Corvette-181" />
+  <meta property="og:title" content="Corvette-181 – WWII North Atlantic Convoy Escort Wargame" />
+  <meta property="og:description" content="Command Allied North Atlantic convoy escorts against U-boat wolfpacks in Corvette-181, a WWII tactical hex wargame with ASDIC, radar, and dynamic weather." />
+  <meta property="og:image" content="/images/cover-corvette.jpg" />
+  <meta property="og:image:url" content="/images/cover-corvette.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="896" />
+  <meta property="og:image:alt" content="Archival black-and-white photograph of HMCS Sackville (K181), a Flower-class corvette plowing through heavy North Atlantic full gale seas" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Corvette-181 – WWII North Atlantic Convoy Escort Wargame" />
+  <meta name="twitter:description" content="Command Allied North Atlantic convoy escorts against U-boat wolfpacks in Corvette-181, a WWII tactical hex wargame with ASDIC, radar, and dynamic weather." />
+  <meta name="twitter:image" content="/images/cover-corvette.jpg" />
+  <meta name="twitter:image:alt" content="Archival black-and-white photograph of HMCS Sackville (K181), a Flower-class corvette plowing through heavy North Atlantic full gale seas" />
+
+  <!-- Schema.org Microdata & Structured Data (JSON-LD) -->
+  <meta itemprop="name" content="Corvette-181 – WWII North Atlantic Convoy Escort Wargame" />
+  <meta itemprop="description" content="Command Allied North Atlantic convoy escorts against U-boat wolfpacks in Corvette-181, a WWII tactical hex wargame with ASDIC, radar, and dynamic weather." />
+  <meta itemprop="image" content="/images/cover-corvette.jpg" />
+  <script id="structured-data" type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "Corvette-181",
+    "description": "Command Allied North Atlantic convoy escorts against U-boat wolfpacks in Corvette-181, a WWII tactical hex wargame with ASDIC, radar, and dynamic weather.",
+    "image": "/images/cover-corvette.jpg",
+    "applicationCategory": "GameApplication",
+    "genre": ["Tactical Wargame", "Naval Strategy", "Historical"],
+    "operatingSystem": "All",
+    "playMode": "SinglePlayer",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script>
+  (function () {
+    if (!window.location || !/^https?:$/.test(window.location.protocol)) return;
+    var canonicalUrl = window.location.origin + window.location.pathname;
+    var coverPath = "/images/cover-corvette.jpg";
+    var absImageUrl = new URL(coverPath, window.location.href).href;
+
+    var upsertMeta = function (attrName, attrVal, contentVal) {
+      var el = document.querySelector('meta[' + attrName + '="' + attrVal + '"]');
+      if (!el) {
+        el = document.createElement("meta");
+        el.setAttribute(attrName, attrVal);
+        document.head.appendChild(el);
+      }
+      el.setAttribute("content", contentVal);
+    };
+
+    var canonicalLink = document.querySelector('link[rel="canonical"]');
+    if (!canonicalLink) {
+      canonicalLink = document.createElement("link");
+      canonicalLink.setAttribute("rel", "canonical");
+      document.head.appendChild(canonicalLink);
+    }
+    canonicalLink.setAttribute("href", canonicalUrl);
+
+    var imageSrcLink = document.querySelector('link[rel="image_src"]');
+    if (imageSrcLink) imageSrcLink.setAttribute("href", absImageUrl);
+
+    upsertMeta("property", "og:url", canonicalUrl);
+    upsertMeta("property", "og:image", absImageUrl);
+    upsertMeta("property", "og:image:url", absImageUrl);
+    upsertMeta("name", "twitter:image", absImageUrl);
+    upsertMeta("itemprop", "image", absImageUrl);
+
+    if (window.location.protocol === "https:") {
+      upsertMeta("property", "og:image:secure_url", absImageUrl);
+    }
+
+    var ldScript = document.getElementById("structured-data");
+    if (ldScript) {
+      try {
+        var ld = JSON.parse(ldScript.textContent || "{}");
+        ld.url = canonicalUrl;
+        ld.image = absImageUrl;
+        ldScript.textContent = JSON.stringify(ld);
+      } catch (_) {}
+    }
+  })();
+  </script>
   <style>
     :root {
       --bg-canvas: #060d16;
